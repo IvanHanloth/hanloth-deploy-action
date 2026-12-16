@@ -1,0 +1,40 @@
+name: Hanloth Deploy
+description: 把静态站构建产物增量发布到翰络托管平台：只上传变化的文件，原子切换版本，发布后自动刷新 CDN。
+author: Ivan Hanloth
+branding:
+  icon: upload-cloud
+  color: orange
+inputs:
+  server:
+    description: 平台管理服务地址，例如 https://platform.example.cn
+    required: true
+  site:
+    description: 站点名
+    required: true
+  token:
+    description: 该站点的发布令牌（放在仓库 Secrets 里）
+    required: true
+  dir:
+    description: 构建产物目录
+    required: false
+    default: dist
+  exclude:
+    description: 不发布的路径规则，每行一条，例如 /static/big/**（** 任意层级，* 一层内任意字符）
+    required: false
+    default: ""
+  message:
+    description: 版本说明，默认用提交信息
+    required: false
+    default: ""
+  concurrency:
+    description: 同时上传的文件数
+    required: false
+    default: "6"
+outputs:
+  release:
+    description: 新版本号
+  changed:
+    description: 内容有变化的文件数
+runs:
+  using: node24
+  main: push.mjs
